@@ -1,299 +1,220 @@
 {
-  "versionName": "0.272.1 (c82a4d5)",
-  "gitHash": "c82a4d5",
-  "versionCode": 734,
-  "publishedAt": "2026-11-25T13:33:55Z",
+  "versionName": "0.286.1 (ba53052)",
+  "gitHash": "ba53052",
+  "versionCode": 763,
+  "publishedAt": "2026-12-02T05:27:57Z",
   "changelog": [
-    "fix(updater): share manager state, serialize checks, and fix cache match",
-    "feat(conversation): add chat wallpaper sync and WAProto message features",
-    "feat(groups): support adding bot JIDs and check participant status",
-    "chore(ui): remove redundant null checks and casts",
-    "fix(sticker): preserve full audio track when trimming video stickers",
-    "feat(stickers): auto-split packs over 30 and add quick-send ux",
-    "feat(settings,protocol): add protocol types inspector and visibility toggle",
-    "refactor(home): remove phone-masking eye button from top bar",
-    "fix(newsletter): dismiss emoji sheet on composer focus",
-    "feat(media,ui): add video-to-audio converter in attachment sheet, preview, and context menu",
-    "feat(media,music): support video-to-audio conversion in song and audio pickers",
-    "chore(plugin,diagnostics): resolve release kotlin compiler warnings",
-    "feat(music): add dual-handle audio trimming and compact song picker UI",
-    "chore(bindings): update uniffi source hash",
-    "feat(chat,stickers): add sticker sheet audio preview/filter and jump to first message",
-    "fix(ui,repo,core): fix bubble layout sizing, open-chat read persistence, typography, and tests",
-    "i18n: extract remaining hardcoded UI strings and complete 10-locale translations",
-    "feat(ui,plugin): add Plugin Hub, chat peek, sticker popup, and theme updates",
-    "feat(service): update connection service, watchdog, notifications, and audio helper",
-    "docs(plugin): sync plugin api reference and preset audit docs",
-    "feat(res): update localized strings and donation drawables",
-    "feat(ui): update chat, settings, explorer, media, and theme screens",
-    "feat(plugin): expand plugin engine, local sqlite api, and builtin presets",
-    "feat(core): update account runtime, backup, media, and repository layers",
-    "perf(core): pool request buffers and sync generated client models",
-    "chore(scripts): update build helpers, plugin metadata, and author config",
-    "build(gradle): update dependencies, proguard rules, and baseline profile",
-    "fix(updater): publish and download only split release APKs and version.json",
-    "feat(chat): log live edit history and allow editing media captions",
-    "feat(res): add strings for lyrics sync, favorite stickers, and presence settings",
-    "feat(theme): persist sticker sheet open and send confirmation preferences",
-    "fix(status): harden StoryPlayback bounds checks and avoid retired player leaks",
-    "fix(status): improve touch reliability, Canvas progress bar, and viewer safety",
-    "feat(conversation): wire favorite stickers and sticker sheet preferences",
-    "feat(privacy): add custom typing presence, auto-presence, and rolleys scheme guard",
-    "feat(stickers): add favorite stickers storage and picker/context menu controls",
-    "feat(media): add preview lyrics offset estimation, tap-to-sync, and sticker audio parsing",
-    "feat(quote): add product metadata fields and WebP sticker quote thumbnails",
-    "feat(settings): support custom gallery app icon pinned shortcuts",
-    "feat(diagnostics): add live leak, frame jank, and process resource watcher",
-    "fix(crash): load bounded crash logs asynchronously and validate file paths",
-    "refactor(about): harden unlock puzzle state machine and feature visibility storage",
-    "perf(core): optimize BoundedCache locking and add trimToSize"
+    "fix(reactions): open reactions list from Discord-style reaction pills",
+    "feat(reactions): add same emoji on tap and remove own sticker or all reactions",
+    "feat(mentions): attach JID mentions across all message types",
+    "feat(mentions): match i18n everyone aliases and attach JIDs without text",
+    "fix(music): retry CDN upload and Range probe in sendMusicMessage",
+    "docs(auth): simplify primary backup import subtitle copy",
+    "fix(backup): harden WhatsApp primary backup zip and axolotl.db parsing",
+    "feat(auth): render custom_block_screen details on OTP block responses",
+    "feat(newsletter): add Quiz, Question, and native Poll posting in channels",
+    "fix(model): make MusicLyricLineUi and MusicLyricWordUi Serializable",
+    "fix(ux): disable chat list swipe gestures by default on Android style",
+    "fix(ui): match WhatsApp dark top bar and solid composer pill colors",
+    "fix(ui): align sticker bubbles with tail inset and tighten sticker grid",
+    "feat(stickers): add adjustable send delay for batch stickers and reactions",
+    "fix(music): allow swipe, scrim, and back navigation to dismiss song picker",
+    "feat(auth): display WhatsApp Messenger and Business support card on login",
+    "feat(conversation): support filtering and forwarding messages to channels",
+    "fix(repo): initialize locks and fields before background init coroutines",
+    "feat(ui): add Discord chrome, auto-reply settings, reaction sheets, and Telegram avatars",
+    "feat(plugin): expand plugin manager, media sniffer, host policy, and guide dialog",
+    "feat(core,data): add backup importer, auto-reply prefs, kick log, and repo updates",
+    "feat(call): add VoIP video engine, screen sharing, and foreground call services",
+    "fix(audio): resolve voice note playback focus conflict and media service lifecycle",
+    "feat(media): add YouTube stream extraction, GL video decoding, and codec selector",
+    "feat(res): add Malay localization, brand icons, and updated UI strings",
+    "build(gradle): enable core library desugaring and add NewPipeExtractor",
+    "chore(build): update packaging helpers and release verification scripts"
   ],
   "changelogEntries": [
     {
-      "message": "fix(updater): share manager state, serialize checks, and fix cache match",
-      "date": "2026-11-25T20:28:16+07:00",
-      "hash": "c82a4d5",
-      "body": "Share AppContainer.updateManager in SettingsViewModel so background\nchecks and downloads stay in sync with Settings, allow manual re-checks\nwhen an older update state is cached, serialize checkForUpdates without\nclobbering active downloads, disable HTTP cache and surface failure\ndetails in fetchUrlStringDetailed, and match split-APK version codes."
+      "message": "fix(reactions): open reactions list from Discord-style reaction pills",
+      "date": "2026-12-02T11:09:21+07:00",
+      "hash": "ba53052",
+      "body": "Support long-pressing any emoji/sticker pill, tapping the `+N` overflow\nchip, or tapping the compact group-list chip at the end of\n`DiscordReactionsRow` to open `MessageReactionsSheet`."
     },
     {
-      "message": "feat(conversation): add chat wallpaper sync and WAProto message features",
-      "date": "2026-11-25T20:03:38+07:00",
-      "hash": "c4dc753",
-      "body": "Wire 9:16 portrait chat wallpaper upload, blur/rotation/doodle-opacity\nadjustments, and theme sync alongside limit-sharing, after-read\nephemeral duration, keep-in-chat, scheduled messages, draft sync, and\nquiz/poll option additions."
+      "message": "feat(reactions): add same emoji on tap and remove own sticker or all reactions",
+      "date": "2026-12-02T10:55:44+07:00",
+      "hash": "1f50c34",
+      "body": "Allow tapping another sender's emoji in the reactions sheet to add that\nsame emoji reaction, allow removing your own sticker reactions by tap\n(both in the sheet and in Discord reaction pills), and add a \"Remove all\"\naction to clear all of your own emoji and sticker reactions on a message."
     },
     {
-      "message": "feat(groups): support adding bot JIDs and check participant status",
-      "date": "2026-11-25T20:02:02+07:00",
-      "hash": "fbd352d",
-      "body": "Preserve full JIDs such as 867051314767696@bot in AddParticipantDialog\nwith a one-tap Meta AI chip, format @bot JIDs cleanly in ContactHelper,\nand report non-200 participant update statuses in GroupInfoViewModel."
+      "message": "feat(mentions): attach JID mentions across all message types",
+      "date": "2026-12-02T10:48:40+07:00",
+      "hash": "7bd3f99",
+      "body": "Accept `mentions` in image, video, album, document, voice/audio, sticker,\npoll, contact, and location sends via `OutgoingMessagePayload`, resolve and\nattach pending `@everyone`/picked JIDs in `ConversationViewModel` for every\nsend path, and show a dismissible `@everyone` pill above the composer when\narmed."
     },
     {
-      "message": "chore(ui): remove redundant null checks and casts",
-      "date": "2026-11-25T20:01:15+07:00",
-      "hash": "311bb14",
-      "body": "Clean up unnecessary safe calls, redundant toInt() conversions, and\nnon-null assertions in GroupInfoScreen and ChannelFeedScreen."
+      "message": "feat(mentions): match i18n everyone aliases and attach JIDs without text",
+      "date": "2026-12-02T10:38:47+07:00",
+      "hash": "c8f3970",
+      "body": "Support matching localized and common i18n names for `@everyone` in the\nmention picker, and attach all group member JIDs on send without\ninserting or keeping `@everyone` text in the outgoing message."
     },
     {
-      "message": "fix(sticker): preserve full audio track when trimming video stickers",
-      "date": "2026-11-25T20:00:43+07:00",
-      "hash": "3bea663",
-      "body": "Extract the full M4A audio track (with raw file fallback) instead of\ntruncating at the sticker trim length, and guard against empty muxer\noutputs."
+      "message": "fix(music): retry CDN upload and Range probe in sendMusicMessage",
+      "date": "2026-12-02T10:06:00+07:00",
+      "hash": "684be61",
+      "body": "Stop silently swallowing resolveMedia exceptions into empty strings,\nretry local CDN uploads once after 350ms, retry transient 404/5xx/\ntimeout CDN Range probes once, and surface the underlying upload error\ndetail if both video and audio CDN uploads fail."
     },
     {
-      "message": "feat(stickers): auto-split packs over 30 and add quick-send ux",
-      "date": "2026-11-25T15:58:23+07:00",
-      "hash": "8a7ede5",
-      "body": "Split sticker packs exceeding WhatsApp's 30-sticker limit into numbered\n30-sticker chunks when sending, and allow one-tap sending of imported\npacks from section headers, the pack drawer, and the pack send dialog."
+      "message": "docs(auth): simplify primary backup import subtitle copy",
+      "date": "2026-12-02T09:47:01+07:00",
+      "hash": "77b2b1b",
+      "body": "Remove internal keystore.xml and axolotl.db file names from\nprimary_backup_subtitle so the backup restore card stays clean and\nuser-friendly."
     },
     {
-      "message": "feat(settings,protocol): add protocol types inspector and visibility toggle",
-      "date": "2026-11-25T15:58:23+07:00",
-      "hash": "2dbe2c0",
-      "body": "Add a Protocol Types screen in Advanced Settings to inspect WAProto\nmessages, enums, custom builders, and schema definitions, along with a\ntoggle to display hidden protocol messages as timeline pills in chats."
+      "message": "fix(backup): harden WhatsApp primary backup zip and axolotl.db parsing",
+      "date": "2026-12-02T09:41:58+07:00",
+      "hash": "9e38658",
+      "body": "Support extracting phone numbers from serialized files/me when XML\nprefs omit them, merge all *_preferences_light.xml and *_preferences.xml\nfiles across WhatsApp/Business packages, normalize bare self_lid values,\nfall back to plaintext client_static_keypair if encrypted keypair\ndecryption fails, select the newest non-empty signed_prekeys record,\nand support both sender_account_id and legacy sender_id in sender_keys."
     },
     {
-      "message": "refactor(home): remove phone-masking eye button from top bar",
-      "date": "2026-11-25T15:57:57+07:00",
-      "hash": "f7a06e6",
-      "body": "Keep phone-number masking exclusively in Privacy Settings so the Home\napp bar stays uncluttered."
+      "message": "feat(auth): render custom_block_screen details on OTP block responses",
+      "date": "2026-12-02T09:37:04+07:00",
+      "hash": "a1250ef",
+      "body": "Parse custom_block_screen (title, HTML body, primary/secondary action\nbuttons and URLs) from /v2/exist, /v2/code, and /v2/register responses\ninto OtpBlockDetails in PairingViewModel, and render OtpBlockScreenCard\nwith bold/link-annotated HTML text and clickable action buttons in\nPairingScreen."
     },
     {
-      "message": "fix(newsletter): dismiss emoji sheet on composer focus",
-      "date": "2026-11-25T15:57:57+07:00",
-      "hash": "881d81e",
-      "body": "Close the emoji and sticker sheet when the channel post input gains\nfocus instead of relying on a clickable modifier that the text field\nconsumed."
+      "message": "feat(newsletter): add Quiz, Question, and native Poll posting in channels",
+      "date": "2026-12-02T09:31:54+07:00",
+      "hash": "3eb7937",
+      "body": "Add sendNewsletterPoll, sendNewsletterQuiz, and sendNewsletterQuestion\nin RolleysRepository, wire them in AppNavigation, and update\nChannelFeedScreen and ChannelAttachmentCard with Quiz, Question, Music,\nand native Poll composer flows matching the WhatsApp Channel sheet."
     },
     {
-      "message": "feat(media,ui): add video-to-audio converter in attachment sheet, preview, and context menu",
-      "date": "2026-11-25T00:21:28+07:00",
-      "hash": "29325fe"
+      "message": "fix(model): make MusicLyricLineUi and MusicLyricWordUi Serializable",
+      "date": "2026-12-02T09:23:58+07:00",
+      "hash": "9bec71e",
+      "body": "PickedSong (which implements Serializable and is persisted via\nrememberSaveable in MediaSendPreviewDialog) holds a List<MusicLyricLineUi>\ncontaining MusicLyricWordUi items. Neither lyric model implemented\nSerializable, causing NotSerializableException when the Activity saved\ninstance state on stop."
     },
     {
-      "message": "feat(media,music): support video-to-audio conversion in song and audio pickers",
-      "date": "2026-11-25T00:12:57+07:00",
-      "hash": "2cb41a1"
+      "message": "fix(ux): disable chat list swipe gestures by default on Android style",
+      "date": "2026-12-02T09:17:36+07:00",
+      "hash": "750b566",
+      "body": "Default chatSwipeAction and chatRightSwipeAction to ChatSwipeAction.NONE\nwhen interfaceStyle is ANDROID (unless explicitly customized in Settings),\npreserving full swipe configuration in ChatsSettingsScreen and keeping\nARCHIVE/MARK_READ defaults for iOS, Telegram, and Discord styles."
     },
     {
-      "message": "chore(plugin,diagnostics): resolve release kotlin compiler warnings",
-      "date": "2026-11-24T23:59:31+07:00",
-      "hash": "f774d3a"
+      "message": "fix(ui): match WhatsApp dark top bar and solid composer pill colors",
+      "date": "2026-12-02T09:10:41+07:00",
+      "hash": "57b8fc0",
+      "body": "Use an opaque top bar and non-overlapping Scaffold layout for Android\nWhatsApp conversation style so scrolled messages do not bleed behind\nthe header or composer, and use solid #202C33 / #FFFFFF input pill\nbackgrounds in MessageComposer to match WhatsApp parity."
     },
     {
-      "message": "feat(music): add dual-handle audio trimming and compact song picker UI",
-      "date": "2026-11-24T23:54:34+07:00",
-      "hash": "0f17aff"
+      "message": "fix(ui): align sticker bubbles with tail inset and tighten sticker grid",
+      "date": "2026-12-02T09:10:39+07:00",
+      "hash": "5a5a09b",
+      "body": "Add BubbleTailWidth start/end padding on sticker bubbles when beak\nlayout is active so sticker edges and sender headers align flush with\ntext and media bubbles, and reduce EmojiStickerSheet grid gaps and\npack header height for a compact 5-column layout."
     },
     {
-      "message": "chore(bindings): update uniffi source hash",
-      "date": "2026-11-24T23:41:10+07:00",
-      "hash": "406bcc6"
+      "message": "feat(stickers): add adjustable send delay for batch stickers and reactions",
+      "date": "2026-12-02T09:04:51+07:00",
+      "hash": "76d1455",
+      "body": "Add a configurable send delay slider (200ms to 3000ms) with Faster/Slower\nlabels and Fast/Normal/Slow preset chips in EmojiStickerSheet for both\nlibrary stickers and emoji-sticker batch sends/reactions, and pass the\nselected delayMs through ConversationViewModel to RolleysRepository."
     },
     {
-      "message": "feat(chat,stickers): add sticker sheet audio preview/filter and jump to first message",
-      "date": "2026-11-24T23:29:16+07:00",
-      "hash": "af1962c"
+      "message": "fix(music): allow swipe, scrim, and back navigation to dismiss song picker",
+      "date": "2026-12-02T08:57:21+07:00",
+      "hash": "e46fa4b",
+      "body": "Remove the confirmValueChange and onDismissRequest guards that trapped\nusers inside SongPickerSheet whenever a track was downloading or being\ntrimmed, add BackHandler to step back from clip editing or cancel an\nactive download, and enlarge the close button tap target to 44dp."
     },
     {
-      "message": "fix(ui,repo,core): fix bubble layout sizing, open-chat read persistence, typography, and tests",
-      "date": "2026-11-24T22:25:11+07:00",
-      "hash": "06766d9"
+      "message": "feat(auth): display WhatsApp Messenger and Business support card on login",
+      "date": "2026-12-02T08:48:51+07:00",
+      "hash": "361b572",
+      "body": "Add a compact compatibility card above the auth mode switcher in\nPairingScreen indicating support for both WhatsApp Messenger and\nWhatsApp Business personal and business accounts."
     },
     {
-      "message": "i18n: extract remaining hardcoded UI strings and complete 10-locale translations",
-      "date": "2026-11-24T10:14:00+07:00",
-      "hash": "23f8189"
+      "message": "feat(conversation): support filtering and forwarding messages to channels",
+      "date": "2026-12-02T08:45:25+07:00",
+      "hash": "f87a9a2",
+      "body": "Load subscribed newsletter channels when opening the forward dialog,\nadd All/Chats/Channels filter chips and channel descriptions in\nForwardMessageDialog, refresh the target channel feed after forwarding\na post, and surface forwarding errors in ConversationScreen toasts."
     },
     {
-      "message": "feat(ui,plugin): add Plugin Hub, chat peek, sticker popup, and theme updates",
-      "date": "2026-11-24T09:48:56+07:00",
-      "hash": "84e6834"
+      "message": "fix(repo): initialize locks and fields before background init coroutines",
+      "date": "2026-12-02T08:24:39+07:00",
+      "hash": "7cfed64",
+      "body": "Move chatUpdateLock, importedPacksLock, and stickerImportLock above all\ninit blocks and defer background Dispatchers.IO init coroutines until the\nend of RolleysRepository so properties and synchronization locks are\nnever null when worker threads start executing at app launch."
     },
     {
-      "message": "feat(service): update connection service, watchdog, notifications, and audio helper",
-      "date": "2026-11-23T18:34:19+07:00",
-      "hash": "8b50a19"
+      "message": "feat(ui): add Discord chrome, auto-reply settings, reaction sheets, and Telegram avatars",
+      "date": "2026-12-02T08:18:53+07:00",
+      "hash": "a1f3cda",
+      "body": "Add DiscordHomeChrome, AutoReplySettingsScreen, MessageReactionsSheet,\nNewFeaturesComposerSheets, and ProtocolErrorDialog; update conversation,\nchat list, media editor, status, and settings screens; and align group\nsender avatars to the bottom of message clusters in Telegram style."
     },
     {
-      "message": "docs(plugin): sync plugin api reference and preset audit docs",
-      "date": "2026-11-23T18:34:10+07:00",
-      "hash": "cf4ff2e"
+      "message": "feat(plugin): expand plugin manager, media sniffer, host policy, and guide dialog",
+      "date": "2026-12-02T08:18:53+07:00",
+      "hash": "d9f925d",
+      "body": "Add PluginFirstGuideDialog and update PluginManager, PluginStorage,\nPluginMessageCodec, PluginRequestStorageApi, MediaSniffer, HostPolicy,\nParallelDownload, and PluginTemplateDefinitions."
     },
     {
-      "message": "feat(res): update localized strings and donation drawables",
-      "date": "2026-11-23T18:34:09+07:00",
-      "hash": "e817554"
+      "message": "feat(core,data): add backup importer, auto-reply prefs, kick log, and repo updates",
+      "date": "2026-12-02T08:18:53+07:00",
+      "hash": "b50e173",
+      "body": "Add WhatsAppBackupImporter, SettingsBackupManager, AutoReplyPrefs,\nGroupKickLogStore, AppRestartHelper, and LatticeMath, and update\nAppContainer, NativeBridge, NativeAssetLoader, OutboxManager,\nChatMessageCache, RolleysRepository, and background connection/exit\npolicies."
     },
     {
-      "message": "feat(ui): update chat, settings, explorer, media, and theme screens",
-      "date": "2026-11-23T18:34:09+07:00",
-      "hash": "4bbe611"
+      "message": "feat(call): add VoIP video engine, screen sharing, and foreground call services",
+      "date": "2026-12-02T08:18:53+07:00",
+      "hash": "645b2b1",
+      "body": "Add CallVideoEngine, CallForegroundService, and CallScreenShareService\nwith mediaProjection and mediaPlayback foreground service declarations,\nand update CallAudioEngine and call overlay/picker/schedule UIs for\nlive video and group screen-sharing calls."
     },
     {
-      "message": "feat(plugin): expand plugin engine, local sqlite api, and builtin presets",
-      "date": "2026-11-23T18:34:09+07:00",
-      "hash": "232f2d7"
+      "message": "fix(audio): resolve voice note playback focus conflict and media service lifecycle",
+      "date": "2026-12-02T08:18:53+07:00",
+      "hash": "708dd8b",
+      "body": "Add MediaPlaybackService for background MediaSession and notification\ncontrols across voice notes and audio bubbles, and fix unresponded play\nclicks by preventing ExoPlayer from fighting MediaPlaybackService for\naudio focus, guarding against queued stopSession calls cancelling newly\nstarted playback, syncing external playWhenReady pauses, and treating\ncontent:// URIs as ready in rememberFileReady."
     },
     {
-      "message": "feat(core): update account runtime, backup, media, and repository layers",
-      "date": "2026-11-23T18:34:09+07:00",
-      "hash": "bcf3734",
-      "body": "Include low-RAM Tokio worker thread budgeting in RolleysRepository,\ncustom chat lists, MP4 fast-start, sticker bulk importer, and backup/sync\nupdates."
+      "message": "feat(media): add YouTube stream extraction, GL video decoding, and codec selector",
+      "date": "2026-12-02T08:18:53+07:00",
+      "hash": "493c7ac",
+      "body": "Add NewPipeYouTubeSource for YouTube audio/video stream extraction,\nGlVideoSurfaceDecoder and HardwareVideoCodecSelector for hardware-\naccelerated video transcoding, and update media/sticker/music catalogs\nand parsers."
     },
     {
-      "message": "perf(core): pool request buffers and sync generated client models",
-      "date": "2026-11-23T18:34:00+07:00",
-      "hash": "4f1c392",
-      "body": "Add thread-local buffer and metadata reuse for transport requests and\nupdate generated core client model definitions."
+      "message": "feat(res): add Malay localization, brand icons, and updated UI strings",
+      "date": "2026-12-02T08:18:53+07:00",
+      "hash": "dd028ab",
+      "body": "Add full Malay (values-ms) string resources, brand vector drawables\n(GitHub, Telegram, YouTube), and updated strings for VoIP video/screen\nsharing, auto-reply, backup import, media playback, and UI themes across\nall 11 supported locales."
     },
     {
-      "message": "chore(scripts): update build helpers, plugin metadata, and author config",
-      "date": "2026-11-23T18:34:00+07:00",
-      "hash": "d929bab"
+      "message": "build(gradle): enable core library desugaring and add NewPipeExtractor",
+      "date": "2026-12-02T08:18:53+07:00",
+      "hash": "14fcb7b",
+      "body": "Add NewPipeExtractor v0.27.1 and core library desugaring (nio) to\nsupport YouTube audio/video stream extraction, and update ProGuard\nrules for release builds."
     },
     {
-      "message": "build(gradle): update dependencies, proguard rules, and baseline profile",
-      "date": "2026-11-23T18:34:00+07:00",
-      "hash": "4272253"
-    },
-    {
-      "message": "fix(updater): publish and download only split release APKs and version.json",
-      "date": "2026-11-20T19:08:38+07:00",
-      "hash": "90d753f"
-    },
-    {
-      "message": "feat(chat): log live edit history and allow editing media captions",
-      "date": "2026-11-20T18:40:40+07:00",
-      "hash": "f3328a5"
-    },
-    {
-      "message": "feat(res): add strings for lyrics sync, favorite stickers, and presence settings",
-      "date": "2026-11-20T18:04:52+07:00",
-      "hash": "62bff2c"
-    },
-    {
-      "message": "feat(theme): persist sticker sheet open and send confirmation preferences",
-      "date": "2026-11-20T18:04:52+07:00",
-      "hash": "e609339"
-    },
-    {
-      "message": "fix(status): harden StoryPlayback bounds checks and avoid retired player leaks",
-      "date": "2026-11-20T18:04:52+07:00",
-      "hash": "45dc4a8"
-    },
-    {
-      "message": "fix(status): improve touch reliability, Canvas progress bar, and viewer safety",
-      "date": "2026-11-20T18:03:27+07:00",
-      "hash": "04f0024"
-    },
-    {
-      "message": "feat(conversation): wire favorite stickers and sticker sheet preferences",
-      "date": "2026-11-20T18:03:27+07:00",
-      "hash": "42e54dd"
-    },
-    {
-      "message": "feat(privacy): add custom typing presence, auto-presence, and rolleys scheme guard",
-      "date": "2026-11-20T18:03:08+07:00",
-      "hash": "df8494d"
-    },
-    {
-      "message": "feat(stickers): add favorite stickers storage and picker/context menu controls",
-      "date": "2026-11-20T18:02:59+07:00",
-      "hash": "5065495"
-    },
-    {
-      "message": "feat(media): add preview lyrics offset estimation, tap-to-sync, and sticker audio parsing",
-      "date": "2026-11-20T18:02:49+07:00",
-      "hash": "0afea5e"
-    },
-    {
-      "message": "feat(quote): add product metadata fields and WebP sticker quote thumbnails",
-      "date": "2026-11-20T18:02:39+07:00",
-      "hash": "30c685e"
-    },
-    {
-      "message": "feat(settings): support custom gallery app icon pinned shortcuts",
-      "date": "2026-11-20T18:02:39+07:00",
-      "hash": "00f2b2d"
-    },
-    {
-      "message": "feat(diagnostics): add live leak, frame jank, and process resource watcher",
-      "date": "2026-11-20T18:02:27+07:00",
-      "hash": "c1012a3"
-    },
-    {
-      "message": "fix(crash): load bounded crash logs asynchronously and validate file paths",
-      "date": "2026-11-20T18:02:27+07:00",
-      "hash": "eab7ff7"
-    },
-    {
-      "message": "refactor(about): harden unlock puzzle state machine and feature visibility storage",
-      "date": "2026-11-20T18:02:18+07:00",
-      "hash": "ccdc69d"
-    },
-    {
-      "message": "perf(core): optimize BoundedCache locking and add trimToSize",
-      "date": "2026-11-20T18:02:18+07:00",
-      "hash": "0da6a2e"
+      "message": "chore(build): update packaging helpers and release verification scripts",
+      "date": "2026-12-02T08:18:52+07:00",
+      "hash": "5ede932",
+      "body": "Update internal build, asset packaging, and release verification\nhelper scripts and their unit tests."
     }
   ],
+  "previousGitHash": "c82a4d5",
   "assets": {
     "arm64-v8a": {
       "abi": "arm64-v8a",
       "downloadUrl": "https://github.com/Towartz/Rolleys-release-build/releases/download/android-rolling/app-arm64-v8a-release.apk",
-      "fileSizeBytes": 18934908,
-      "sha256": "721709eacc7e5fbf1a85199c367b4b73066ae12531c73f18cb07f04b61c40039",
+      "fileSizeBytes": 23815043,
+      "sha256": "ef6ec92a169c24c580cf4180821c4d06f925babfb5fa6ea23c54f3ba7805f146",
       "abiLabel": "ARM64 (64-bit)"
     },
     "armeabi-v7a": {
       "abi": "armeabi-v7a",
       "downloadUrl": "https://github.com/Towartz/Rolleys-release-build/releases/download/android-rolling/app-armeabi-v7a-release.apk",
-      "fileSizeBytes": 18730110,
-      "sha256": "675bba3b337cccd032e3460a70fc20fca4097ba9021b05be0db86e7badb2b5d6",
+      "fileSizeBytes": 22950791,
+      "sha256": "67c458d0419381a245f8386a95bb0a202c1196d38b96eca2d3b975aef21f6521",
       "abiLabel": "ARMv7 (32-bit)"
     }
   },
   "apkUrl_arm64": "https://github.com/Towartz/Rolleys-release-build/releases/download/android-rolling/app-arm64-v8a-release.apk",
-  "sha256_arm64": "721709eacc7e5fbf1a85199c367b4b73066ae12531c73f18cb07f04b61c40039",
+  "sha256_arm64": "ef6ec92a169c24c580cf4180821c4d06f925babfb5fa6ea23c54f3ba7805f146",
   "apkUrl_armv7": "https://github.com/Towartz/Rolleys-release-build/releases/download/android-rolling/app-armeabi-v7a-release.apk",
-  "sha256_armv7": "675bba3b337cccd032e3460a70fc20fca4097ba9021b05be0db86e7badb2b5d6"
+  "sha256_armv7": "67c458d0419381a245f8386a95bb0a202c1196d38b96eca2d3b975aef21f6521"
 }
